@@ -173,17 +173,26 @@ class AnnotationTool(QMainWindow):
 def main():
     app = QApplication(sys.argv)
 
-    frames_dir = 'ai_video_object_rl/data/frames'
-    annotations_file = 'ai_video_object_rl/data/annotations/labels.json'
+    frames_dir = 'data/frames'
+    annotations_file = 'data/annotations/labels.json'
 
-    if not os.path.exists(frames_dir) or not os.listdir(frames_dir):
-        print(f"Error: The directory '{frames_dir}' is empty or does not exist.")
+    if not os.path.exists(frames_dir):
+        print(f"Error: The directory '{frames_dir}' does not exist.")
+        print("Please run the training pipeline first to extract frames.")
+        sys.exit(1)
+
+    # Filter out .gitkeep
+    files = [f for f in os.listdir(frames_dir) if f != '.gitkeep']
+
+    if len(files) == 0:
+        print(f"Error: The directory '{frames_dir}' contains no extracted frames.")
         print("Please run the training pipeline first to extract frames.")
         sys.exit(1)
 
     tool = AnnotationTool(frames_dir, annotations_file)
     tool.show()
     sys.exit(app.exec_())
+
 
 if __name__ == '__main__':
     main()
