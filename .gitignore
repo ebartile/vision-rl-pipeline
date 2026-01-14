@@ -13,3 +13,5 @@ data/yolo_data/*
 *.pt
 rl_agent.zip
 runs/
+
+.DS_Store
