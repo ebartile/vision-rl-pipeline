@@ -1,0 +1,15 @@
+# Ignore Python cache
+**/__pycache__/
+
+# Ignore generated data
+data/frames/*
+data/yolo_data/*
+!data/*/.gitkeep
+# data/raw_video*.mp4
+# data/output_video.mp4
+
+# Ignore trained models
+*.pth
+*.pt
+rl_agent.zip
+runs/

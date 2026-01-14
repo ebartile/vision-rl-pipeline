@@ -1,0 +1,13 @@
+torch
+torchvision
+opencv-python
+numpy
+Pillow
+PyQt5
+gym
+stable-baselines3[extra]
+pycocotools
+ultralytics
+supervision
+pandas
+matplotlib
